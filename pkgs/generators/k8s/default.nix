@@ -20,7 +20,7 @@ with lib; let
 
     mkOption = { description ? null, type ? null, default ? null, apply ? null }:
       removeEmptyLines ''        mkOption {
-              ${optionalString (description != null) "description = ${builtins.toJSON description};"}
+              ${optionalString (description != null) "description = ${lib.strings.escapeNixString description};"}
               ${optionalString (type != null) ''type = ${type};''}
               ${optionalString (default != null) ''default = ${toNixString default};''}
               ${optionalString (apply != null) ''apply = ${apply};''}
