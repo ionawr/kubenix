@@ -130,6 +130,8 @@ with lib; let
                           then types.unspecified # do not allow self-referential values
                           else requiredOrNot (submoduleOf definitions (refDefinition property));
                       }
+                    else if !(property ? type)
+                    then { type = requiredOrNot "types.anything"; }
                     # if property has an array type
                     else if property.type == "array"
                     then
